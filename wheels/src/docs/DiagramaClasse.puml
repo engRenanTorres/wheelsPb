@@ -1,0 +1,78 @@
+@startuml bikeshop
+
+skinparam classAttributeIconSize 0
+skinparam classFontStyle bold
+skinparam ArrowColor black
+skinparam ClassBorderColor black
+skinparam ClassBackgroundColor white
+
+class StartUp {
+  +main(args:String[]):void
+}
+
+class IssueBikeUI {
+  -chosenBike:Bike=null
+  -customer:Customer=null
+  -payment:Payment=null
+  -hire:Hire=null
+  -numberOfDays:int=null
+  --
+  +showBikeDetails(bikeNum:int):void
+  +calculateCost(numDays:int):void
+  +createCustomer(name:String,postcode:String,telephone:int):void
+  +calculateTotalPayment():void
+}
+
+class Payment {
+  -customer:Customer=null
+  -paymentId:int=0
+  -paymentCount:int=001
+  --
+  +Payment(cust:Customer)
+  +calculateTotalPayment(hire:Hire):void
+  -issueReceipt(hire:Hire):void
+}
+
+class Bike {
+  #bikeList:Bike[]=newBike[5]
+  #deposit:int=0
+  #rate:int=0
+  #bikeNumber:int=0
+  --
+  +Bike(dep:int,rat:int,num:int)
+  +findBikeByNumber(bikeNum:int):Bike
+  +showDetails():void
+  +calculateCost(numberOfDays:int):void
+}
+
+class Customer {
+  -name:String=null
+  -postcode:String=null
+  -telephone:int=0
+  -customerId:int=0
+  -customerCount:int=001
+  --
+  +Customer(cName:String,pcode:string,tel:int):void
+}
+
+class Hire {
+  -startDate:Date=null
+  -customer:Customer=null
+  -bike:Bike=null
+  -numberOfDays:int=0
+  -hireId:int=0
+  -hireCount:int=001
+  --
+  +Hire(sDate:Date,numDays:int,bikeToHire:Bike,cust:Customer)
+}
+
+StartUp ..> IssueBikeUI
+IssueBikeUI ..> Payment
+IssueBikeUI --> Bike
+IssueBikeUI --> Customer
+IssueBikeUI ..> Hire
+Hire --> Bike
+Hire --> Customer
+Bike --> Bike
+
+@enduml
